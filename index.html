@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Pop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app">
+
+        <header class="topbar">
+            <div class="logo">🫧 Bubble Pop</div>
+            <div class="wallet">🪙 <span id="coins">0</span></div>
+        </header>
+
+        <section id="menu" class="screen active">
+            <div class="hero">
+                <div class="hero-bubbles">🫧</div>
+                <h1>Bubble Pop</h1>
+                <p>Лопай пузырьки и собирай монеты!</p>
+            </div>
+
+            <div class="menu-buttons">
+                <button class="main-button" id="playButton">▶ Играть</button>
+                <button class="menu-button" id="shopButton">🛒 Магазин</button>
+                <button class="menu-button" id="recordsButton">🏆 Рекорды</button>
+                <button class="menu-button" id="settingsButton">⚙ Настройки</button>
+            </div>
+
+            <div class="best-preview">
+                🏆 Твой рекорд: <span id="menuBest">0</span>
+            </div>
+        </section>
+
+        <section id="gameScreen" class="screen">
+
+            <div class="game-info">
+                <div class="info-card">
+                    <small>ОЧКИ</small>
+                    <strong id="score">0</strong>
+                </div>
+
+                <div class="info-card">
+                    <small>ВРЕМЯ</small>
+                    <strong id="time">30</strong>
+                </div>
+
+                <div class="info-card">
+                    <small>МОНЕТЫ</small>
+                    <strong id="gameCoins">0</strong>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+
+            <div id="game">
+                <div class="game-hint">Лопай пузырьки!</div>
+            </div>
+
+            <button class="back-button" id="quitButton">
+                ← В меню
+            </button>
+        </section>
+
+        <section id="shop" class="screen">
+
+            <button class="shop-back-button" data-back>
+            ← Назад
+            </button>
+
+            <h2>🛒 Магазин оформления</h2>
+            <p class="subtitle">Покупай новые стили пузырьков</p>
+
+            <div id="shopItems" class="shop-items"></div>
+
+        </section>
+
+        <section id="records" class="screen">
+            <h2>🏆 Твои достижения</h2>
+
+            <div class="record-card">
+                <span>🥇 Лучший результат</span>
+                <strong id="recordBest">0</strong>
+            </div>
+
+            <div class="record-card">
+                <span>🎯 Последний результат</span>
+                <strong id="recordLast">0</strong>
+            </div>
+
+            <div class="record-card">
+                <span>🫧 Всего лопнуто пузырьков</span>
+                <strong id="recordTotal">0</strong>
+            </div>
+
+            <button class="back-button" data-back>← Назад</button>
+        </section>
+
+        <section id="settings" class="screen">
+            <h2>⚙ Настройки</h2>
+
+            <div class="setting-card">
+                <label for="duration">Длительность раунда</label>
+                <select id="duration">
+                    <option value="30">30 секунд</option>
+                    <option value="60">60 секунд</option>
+                </select>
+            </div>
+
+            <p class="subtitle">
+                Оформление меняется в магазине.
+            </p>
+
+            <button class="back-button" data-back>← Назад</button>
+        </section>
+
+        <section id="result" class="screen">
+            <div class="result-icon">🎉</div>
+            <h2>Раунд завершён!</h2>
+            <p>Твой результат:</p>
+            <div class="result-score" id="finalScore">0</div>
+            <p id="newRecord"></p>
+            <button class="main-button" id="againButton">↻ Играть снова</button>
+            <button class="back-button" id="resultMenuButton">В главное меню</button>
+        </section>
+
+    </main>
+
+    </main>
+
+        <button id="scrollTopButton" class="scroll-top-button" aria-label="Наверх">
+    ↑
+        </button>
+
+<script src="script.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
