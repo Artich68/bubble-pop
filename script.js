@@ -238,6 +238,9 @@ function startGame() {
     time = data.duration;
     ordinaryPops = 0;
     gameRunning = true;
+    if (ysdk) {
+    ysdk.features.GameplayAPI?.start();
+    }
     newRecord = false;
 
     $("game").innerHTML = "";
@@ -339,6 +342,9 @@ function endGame() {
     if (!gameRunning) return;
 
     gameRunning = false;
+    if (ysdk) {
+    ysdk.features.GameplayAPI?.stop();
+    }
 
     clearInterval(bubbleInterval);
     clearInterval(timerInterval);
@@ -366,6 +372,9 @@ function quitGame() {
     if (!gameRunning) return;
 
     gameRunning = false;
+    if (ysdk) {
+    ysdk.features.GameplayAPI?.stop();
+    }
 
     clearInterval(bubbleInterval);
     clearInterval(timerInterval);
@@ -512,3 +521,35 @@ scrollTopButton.addEventListener("click", () => {
         behavior: "smooth"
     });
 });
+
+// =================================
+// YANDEX GAMES SDK
+// =================================
+
+let ysdk = null;
+
+async function initYandexSDK() {
+    if (!window.YaGames) {
+        console.log("Игра запущена вне Яндекс Игр");
+        return;
+    }
+
+    try {
+        ysdk = await YaGames.init();
+
+        console.log("Yandex Games SDK успешно подключён");
+
+        // Сообщаем платформе, что игра готова
+        ysdk.features.LoadingAPI?.ready();
+
+        // Если игрок уже начал игру до инициализации SDK
+        if (gameRunning) {
+            ysdk.features.GameplayAPI?.start();
+        }
+
+    } catch (error) {
+        console.error("Ошибка подключения Yandex SDK:", error);
+    }
+}
+
+initYandexSDK();
